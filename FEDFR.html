@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ERP — Student Performance (Demo)</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial; color:#222}
+    body{ margin: 0; padding: 20px; background-image: url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1600"); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; }
+    .vjv-banner { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-bottom: 18px; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+    .vjv-banner::before{ content: ""; position: absolute; inset: 0; background-image: url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=2000"); background-size: cover; background-position: center; filter: brightness(0.45) saturate(0.95); z-index: 0; }
+    .vjv-banner .inner { position: relative; z-index: 2; width: 100%; max-width: 1200px; display: flex; align-items: center; padding: 0 18px; box-sizing: border-box; }
+    .vjv-banner .logo { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+    .vjv-banner .logo img { height: 72px; width: auto; border-radius: 6px; background: rgba(255,255,255,0.05); padding: 6px; }
+    .vjv-banner .title { flex: 1 1 auto; text-align: center; color: #fff; }
+    .vjv-banner .title h1 { margin: 0; font-size: 34px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+    .vjv-banner .badges { flex: 0 0 auto; display:flex; align-items:center; gap:10px; color: #fff; font-size: 13px; }
+    @media (max-width: 800px) { .vjv-banner { height: 90px; } .vjv-banner .logo img { height: 56px; } .vjv-banner .title h1 { font-size: 20px; } .vjv-banner .badges { display:none; } }
+    .container { position: relative; z-index: 1; max-width:1100px; margin:0 auto; background: rgba(173, 216, 230, 0.75); padding:18px; border-radius:12px; box-shadow:0 8px 30px rgba(20,30,60,0.10); backdrop-filter: blur(6px); }
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    h1{font-size:18px;margin:0}
+    .note{font-size:13px;color:#666}
+    form{margin-top:12px}
+    label{display:block;margin:8px 0 4px;font-size:14px}
+    input,select,textarea{padding:8px;border:1px solid #d9e6f2;border-radius:6px;width:100%;box-sizing:border-box}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    button{padding:8px 12px;border-radius:8px;border:none;background:#0b6cff;color:#fff;cursor:pointer}
+    button.ghost{background:transparent;color:#0b6cff;border:1px solid #cfe0ff}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:8px;border-bottom:1px solid #eef3fb;text-align:left}
+    th{background:#fbfdff}
+    .actions button{margin-right:6px}
+    .small{font-size:13px}
+    .hidden{display:none}
+    .panel{padding:12px;border:1px solid #eef5ff;border-radius:8px;background:#fcfeff;margin-top:12px}
+    .flex-between{display:flex;justify-content:space-between;align-items:center}
+    .danger{background:#ff4d4f}
+    .success{background:#28a745}
+    footer{margin-top:18px;font-size:13px;color:#666;text-align:center}
+    /* Modal */
+    .modal-back { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 20px; box-sizing: border-box; }
+    .modal { position: relative; z-index: 10000; max-width: 900px; width: 100%; margin: 0 auto; }
+    .modal .modal-card { background: #ffffff; color: #111; border-radius: 12px; padding: 22px; box-shadow: 0 18px 50px rgba(10,20,40,0.45); border: 1px solid rgba(0,0,0,0.06); box-sizing: border-box; max-height: calc(100vh - 80px); overflow:auto; }
+    .modal .modal-card [data-close] { position: absolute; top: 10px; right: 12px; background: transparent; border: none; font-size: 14px; cursor: pointer; color: #333; }
+    @media (max-width: 520px) { .modal .modal-card { padding: 14px; border-radius: 10px; max-width: 520px; } }
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:720px){.row{flex-direction:column}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+ <!-- VJV Banner Header -->
+ <div class="vjv-banner" role="banner" aria-label="VJV Header">
+   <div class="inner">
+     <div class="logo">
+       <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='200' height='200' fill='%23b30000'/><text x='50%' y='50%' font-size='90' font-family='Arial Black' fill='white' text-anchor='middle' dominant-baseline='middle'>VJV</text></svg>" alt="College Entrance Boys" />
+     </div>
+     <div class="title">
+       <h1>VJV</h1>
+     </div>
+     <div class="badges">
+       <div style="background:rgba(255,255,255,0.08);padding:8px 10px;border-radius:6px;">Since 2024</div>
+       <div style="background:rgba(255,255,255,0.08);padding:8px 10px;border-radius:6px;">ERP Portal</div>
+     </div>
+   </div>
+ </div>
+
+ <div class="container" id="app">
+   <header>
+     <div>
+       <h1>ERP — Student Performance (Demo)</h1>
+       <div class="note">Admin & Student login demo — client-side only.</div>
+     </div>
+     <div id="userPanel" class="small"></div>
+   </header>
+
+   <!-- LOGIN SECTION -->
+   <section id="loginSection">
+     <div class="panel">
+       <div class="flex-between">
+         <strong>Sign in</strong>
+         <div class="small">Use Admin (admin/admin123) or any sample student</div>
+       </div>
+
+       <form id="loginForm" onsubmit="return false;">
+         <label for="roleSelect">Role</label>
+         <select id="roleSelect">
+           <option value="student">Student</option>
+           <option value="admin">Admin</option>
+         </select>
+
+         <label for="username">Username or ID</label>
+         <input id="username" required />
+
+         <label for="password">Password</label>
+         <input id="password" type="password" required />
+
+         <div style="margin-top:10px;display:flex;gap:8px">
+           <button id="loginBtn">Sign in</button>
+           <button id="resetBtn" type="button" class="ghost">Reset sample data</button>
+         </div>
+       </form>
+     </div>
+   </section>
+
+   <!-- ADMIN DASHBOARD -->
+   <section id="adminSection" class="hidden">
+     <div class="flex-between">
+       <h2 class="small">Admin Dashboard</h2>
+       <button id="logoutAdmin" class="ghost">Logout</button>
+     </div>
+
+     <div class="panel">
+       <div class="flex-between">
+         <strong>Students</strong>
+         <button id="openAddStudent">Add student</button>
+       </div>
+
+       <table id="studentsTable">
+         <thead>
+           <tr><th>ID</th><th>Name</th><th>Class</th><th>Attendance</th><th>Avg Grade</th><th>Actions</th></tr>
+         </thead>
+         <tbody></tbody>
+       </table>
+     </div>
+   </section>
+
+   <!-- STUDENT DASHBOARD -->
+   <section id="studentSection" class="hidden">
+     <div class="flex-between">
+       <h2 class="small">Student Dashboard</h2>
+       <button id="logoutStudent" class="ghost">Logout</button>
+     </div>
+     <div id="studentView" class="panel"></div>
+   </section>
+
+   <footer>
+     <div class="note">Demo ERP.</div>
+   </footer>
+ </div>
+
+ <div id="modalRoot" class="hidden" aria-hidden="true"></div>
+
+ <script>
+/* -----------------------------
+   Storage keys & helpers
+   ----------------------------- */
+const STORAGE_KEY = "erp_students_v3";
+const SESSION_KEY = "erp_session_v3";
+
+/* SAMPLE DATA (uses gradeClass instead of class) */
+function sampleStudents() {
+  return [
+    { id:'S1001', username:'alice', password:'alice123', name:'Alice Johnson', dob:'2008-05-12', gradeClass:'7A', attendance:95, grades:{Math:88,English:92,Science:85,History:81}, remarks:'Excellent.' },
+    { id:'S1002', username:'bob', password:'bob123', name:'Bob Kumar', dob:'2007-11-03', gradeClass:'8B', attendance:82, grades:{Math:72,English:78,Science:69,History:88}, remarks:'Improving.' },
+    { id:'S1003', username:'carol', password:'carol123', name:'Carol Smith', dob:'2009-02-20', gradeClass:'6C', attendance:98, grades:{Math:94,English:90,Science:96,History:93}, remarks:'Top performer.' }
+  ];
+}
+
+function loadStudents(){
+  let raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw){
+    const s = sampleStudents();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+    return s;
+  }
+  try {
+    return JSON.parse(raw);
+  } catch (e) {
+    const s = sampleStudents();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+    return s;
+  }
+}
+function saveStudents(arr){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+}
+
+function setSession(obj){ localStorage.setItem(SESSION_KEY, JSON.stringify(obj)); }
+function getSession(){ return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
+function clearSession(){ localStorage.removeItem(SESSION_KEY); }
+
+/* UI elements */
+const loginSection = document.getElementById("loginSection");
+const adminSection = document.getElementById("adminSection");
+const studentSection = document.getElementById("studentSection");
+const userPanel = document.getElementById("userPanel");
+const tableBody = document.querySelector("#studentsTable tbody");
+const modalRoot = document.getElementById("modalRoot");
+let students = loadStudents();
+
+/* Modal delegated close handler reference so we can remove it later */
+let modalDelegatedCloseHandler = null;
+
+/* Initial render */
+renderUI();
+
+/* Event wiring */
+document.getElementById("loginBtn").addEventListener("click", handleLogin);
+document.getElementById("resetBtn").addEventListener("click", resetData);
+document.getElementById("openAddStudent").addEventListener("click", () => showModal(studentFormHtml(null,false)));
+document.getElementById("logoutAdmin").addEventListener("click", () => { clearSession(); renderUI(); });
+document.getElementById("logoutStudent").addEventListener("click", () => { clearSession(); renderUI(); });
+
+/* Login handler */
+function handleLogin(){
+  const role = document.getElementById("roleSelect").value;
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(role === "admin"){
+    if(username === "admin" && password === "admin123"){
+      setSession({role:"admin"});
+      renderUI();
+    } else {
+      alert("Admin login incorrect.");
+    }
+    return;
+  }
+
+  // student login
+  students = loadStudents();
+  const st = students.find(s => (s.username === username || s.id === username) && s.password === password);
+  if(st){
+    setSession({role:"student", id: st.id});
+    renderUI();
+  } else {
+    alert("Student login incorrect.");
+  }
+}
+
+/* Reset sample data */
+function resetData(){
+  if(confirm("Reset all data?")){
+    students = sampleStudents();
+    saveStudents(students);
+    renderUI();
+  }
+}
+
+/* Render UI based on session */
+function renderUI(){
+  const session = getSession();
+  if(!session){
+    loginSection.classList.remove("hidden");
+    adminSection.classList.add("hidden");
+    studentSection.classList.add("hidden");
+    userPanel.innerHTML = "";
+    return;
+  }
+
+  if(session.role === "admin"){
+    loginSection.classList.add("hidden");
+    adminSection.classList.remove("hidden");
+    studentSection.classList.add("hidden");
+    userPanel.innerHTML = '<span class="small">Signed in as <strong>Admin</strong></span>';
+    renderStudentTable();
+  } else if(session.role === "student"){
+    loginSection.classList.add("hidden");
+    adminSection.classList.add("hidden");
+    studentSection.classList.remove("hidden");
+    students = loadStudents();
+    const st = students.find(s => s.id === session.id);
+    userPanel.innerHTML = `<span class="small">Signed in as <strong>${escapeHtml(st.username)}</strong></span>`;
+    renderStudentView(st.id);
+  }
+}
+
+/* Compute average (numbers) */
+function computeAvg(arr){
+  if(!arr || !arr.length) return "—";
+  const sum = arr.reduce((a,b) => a + (Number(b) || 0), 0);
+  return (sum / arr.length).toFixed(1);
+}
+
+/* Render admin student table (no inline onclicks) */
+function renderStudentTable(){
+  students = loadStudents();
+  tableBody.innerHTML = "";
+
+  students.forEach(s => {
+    const avg = computeAvg(Object.values(s.grades || {}));
+    const tr = document.createElement("tr");
+
+    const tdId = document.createElement("td"); tdId.textContent = s.id; tr.appendChild(tdId);
+    const tdName = document.createElement("td"); tdName.textContent = s.name; tr.appendChild(tdName);
+    const tdClass = document.createElement("td"); tdClass.textContent = s.gradeClass || ""; tr.appendChild(tdClass);
+    const tdAttendance = document.createElement("td"); tdAttendance.textContent = `${s.attendance}%`; tr.appendChild(tdAttendance);
+    const tdAvg = document.createElement("td"); tdAvg.textContent = avg; tr.appendChild(tdAvg);
+
+    const tdActions = document.createElement("td");
+    // View
+    const btnView = document.createElement("button"); btnView.type = "button"; btnView.textContent = "View";
+    btnView.dataset.action = "view"; btnView.dataset.id = s.id;
+    tdActions.appendChild(btnView);
+    // Edit
+    const btnEdit = document.createElement("button"); btnEdit.type = "button"; btnEdit.className = "ghost"; btnEdit.textContent = "Edit";
+    btnEdit.dataset.action = "edit"; btnEdit.dataset.id = s.id;
+    tdActions.appendChild(btnEdit);
+    // Delete
+    const btnDel = document.createElement("button"); btnDel.type = "button"; btnDel.className = "danger"; btnDel.textContent = "Delete";
+    btnDel.dataset.action = "delete"; btnDel.dataset.id = s.id;
+    tdActions.appendChild(btnDel);
+
+    tr.appendChild(tdActions);
+    tableBody.appendChild(tr);
+  });
+
+  // Attach event delegation for buttons in the table (single handler)
+  tableBody.querySelectorAll("button").forEach(btn => {
+    btn.removeEventListener("click", tableButtonHandler); // avoid duplicates
+    btn.addEventListener("click", tableButtonHandler);
+  });
+}
+
+function tableButtonHandler(e){
+  const id = e.currentTarget.dataset.id;
+  const action = e.currentTarget.dataset.action;
+  if(action === "view") viewStudent(id);
+  if(action === "edit") editStudent(id);
+  if(action === "delete") deleteStudent(id);
+}
+
+/* Admin actions */
+function viewStudent(id){
+  students = loadStudents();
+  const s = students.find(x => x.id === id);
+  if(!s) { alert("Student not found"); return; }
+  showModal(studentDetailHtml(s));
+}
+
+function editStudent(id){
+  students = loadStudents();
+  const s = students.find(x => x.id === id);
+  if(!s) { alert("Student not found"); return; }
+  showModal(studentFormHtml(s, true));
+}
+
+function deleteStudent(id){
+  if(!confirm("Delete student?")) return;
+  students = loadStudents().filter(x => x.id !== id);
+  saveStudents(students);
+  renderStudentTable();
+}
+
+/* Student dashboard */
+function renderStudentView(id){
+  students = loadStudents();
+  const s = students.find(x => x.id === id);
+  if(!s){
+    document.getElementById("studentView").textContent = "Student not found.";
+    return;
+  }
+  document.getElementById("studentView").innerHTML = studentDetailHtml(s);
+}
+
+/* Modal utilities */
+/* Uses delegation so ANY [data-close] will close the modal.
+   We keep a reference to the handler to remove it when closing. */
+function showModal(innerHtml){
+  modalRoot.innerHTML = `
+    <div class="modal-back" role="dialog" aria-modal="true">
+      <div class="modal">
+        <div class="modal-card">
+          ${innerHtml}
+          <button data-close type="button" aria-label="Close" style="position:absolute;top:10px;right:12px;padding:6px 10px;border-radius:6px;border:1px solid #ddd;background:#fff;">Close</button>
+        </div>
+      </div>
+    </div>`;
+  modalRoot.classList.remove('hidden');
+  modalRoot.setAttribute('aria-hidden', 'false');
+
+  // Delegated close handler
+  modalDelegatedCloseHandler = function(e){
+    if (e.target.closest && e.target.closest('[data-close]')) {
+      closeModal();
+    }
+  };
+  modalRoot.addEventListener('click', modalDelegatedCloseHandler);
+
+  // Wire form submit if present
+  const form = modalRoot.querySelector('form');
+  if(form){
+    form.addEventListener('submit', handleFormSubmit);
+  }
+}
+
+function closeModal(){
+  // remove delegated handler if present
+  if (modalDelegatedCloseHandler) {
+    modalRoot.removeEventListener('click', modalDelegatedCloseHandler);
+    modalDelegatedCloseHandler = null;
+  }
+  modalRoot.innerHTML = "";
+  modalRoot.classList.add("hidden");
+  modalRoot.setAttribute('aria-hidden', 'true');
+}
+
+/* Form submit (add/edit student) */
+function handleFormSubmit(e){
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const obj = {};
+  fd.forEach((v,k) => obj[k] = v.trim ? v.trim() : v);
+
+  // parse grades
+  const grades = {};
+  if(obj.grades_raw){
+    obj.grades_raw.split(",").forEach(p => {
+      const [k,v] = p.split(":").map(x => x && x.trim());
+      if(k) grades[k] = Number(v) || 0;
+    });
+  }
+
+  students = loadStudents(); // ensure fresh
+
+  const st = {
+    id: obj.id,
+    username: obj.username,
+    password: obj.password,
+    name: obj.name,
+    dob: obj.dob,
+    gradeClass: obj.gradeClass || obj.class || "",
+    attendance: Number(obj.attendance) || 0,
+    grades,
+    remarks: obj.remarks || ""
+  };
+
+  const exists = students.find(x => x.id === obj.id);
+
+  if(exists){
+    students = students.map(x => x.id === obj.id ? st : x);
+  } else {
+    if(students.some(x => x.id === st.id)){
+      alert("Student ID already exists.");
+      return;
+    }
+    students.push(st);
+  }
+
+  saveStudents(students);
+  closeModal();
+  renderUI();
+}
+
+/* Helper: small function to escape text (used when inserting into innerHTML strings) */
+function escapeHtml(str){
+  if(typeof str !== "string") return str;
+  return str.replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[m]));
+}
+
+/* HTML builders (return strings safe for our controlled use) */
+function studentDetailHtml(s){
+  const gradesRows = Object.entries(s.grades || {}).map(([k,v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(String(v))}</td></tr>`).join("");
+
+  return `
+    <div class="flex-between">
+      <strong>${escapeHtml(s.name)}</strong>
+      <button data-close type="button" class="ghost">Close</button>
+    </div>
+
+    <div class="grid" style="margin-top:10px">
+      <div><strong>ID</strong><div>${escapeHtml(s.id)}</div></div>
+      <div><strong>Username</strong><div>${escapeHtml(s.username)}</div></div>
+      <div><strong>Class</strong><div>${escapeHtml(s.gradeClass || "")}</div></div>
+      <div><strong>DOB</strong><div>${escapeHtml(s.dob || "")}</div></div>
+      <div><strong>Attendance</strong><div>${escapeHtml(String(s.attendance || 0))}%</div></div>
+      <div><strong>Avg Grade</strong><div>${computeAvg(Object.values(s.grades || {}))}</div></div>
+    </div>
+
+    <div style="margin-top:12px">
+      <strong>Grades</strong>
+      <table><tr><th>Subject</th><th>Score</th></tr>${gradesRows}</table>
+    </div>
+
+    <div style="margin-top:10px">
+      <strong>Remarks</strong>
+      <div>${escapeHtml(s.remarks || "")}</div>
+    </div>
+  `;
+}
+
+function studentFormHtml(s, edit){
+  const gradesValue = s ? Object.entries(s.grades || {}).map(([k,v]) => `${k}:${v}`).join(", ") : "";
+  return `
+    <div class="flex-between">
+      <strong>${edit ? "Edit" : "Add"} Student</strong>
+      <button data-close type="button" class="ghost">Close</button>
+    </div>
+
+    <form style="margin-top:12px">
+      <div class="grid">
+        <div><label>ID</label><input name="id" value="${s ? escapeHtml(s.id) : ""}" ${edit ? "readonly" : ""} required /></div>
+        <div><label>Username</label><input name="username" value="${s ? escapeHtml(s.username) : ""}" required /></div>
+        <div><label>Password</label><input name="password" value="${s ? escapeHtml(s.password) : ""}" required /></div>
+        <div><label>Class</label><input name="gradeClass" value="${s ? escapeHtml(s.gradeClass || "") : ""}" /></div>
+        <div><label>Name</label><input name="name" value="${s ? escapeHtml(s.name) : ""}" required /></div>
+        <div><label>DOB</label><input name="dob" value="${s ? escapeHtml(s.dob || "") : ""}" /></div>
+        <div><label>Attendance</label><input name="attendance" value="${s ? escapeHtml(String(s.attendance)) : ""}" /></div>
+        <div><label>Grades (Math:80, Eng:70)</label>
+          <input name="grades_raw" value="${escapeHtml(gradesValue)}" />
+        </div>
+        <div style="grid-column:1/-1">
+          <label>Remarks</label>
+          <textarea name="remarks">${s ? escapeHtml(s.remarks || "") : ""}</textarea>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px">
+        <button type="submit">${edit ? "Save" : "Create"}</button>
+      </div>
+    </form>
+  `;
+}
+</script>
+</body>
+</html>
